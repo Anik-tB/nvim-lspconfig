@@ -32,8 +32,8 @@ return {
     })
     vim.api.nvim_buf_create_user_command(bufnr, 'LspSvlangserverReportHierarchy', function()
       client:exec_cmd({
-        title = 'Build Index',
-        command = 'systemverilog.build_index',
+        title = 'Report Hierarchy',
+        command = 'systemverilog.report_hierarchy',
         arguments = { vim.fn.expand '<cword>' },
       }, { bufnr = bufnr })
     end, {
