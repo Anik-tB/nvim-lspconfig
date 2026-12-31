@@ -18,7 +18,9 @@ return {
 
         on_dir(nil)
       else
-        vim.notify(('[muon] cmd failed with code %d: %s\n%s'):format(output.code, vim.inspect(cmd), output.stderr))
+        vim.schedule(function()
+          vim.notify(('[muon] cmd failed with code %d: %s\n%s'):format(output.code, vim.inspect(cmd), output.stderr))
+        end)
       end
     end)
   end,
